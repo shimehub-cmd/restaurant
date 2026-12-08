@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"><title>Loading</title></head><body data-title="About"><header id="hdr"></header><main id="main"></main><footer id="ftr"></footer><div class="lb" id="lb"></div><script src="/js/common.js"></script>
+<script>
+
+window.PAGE=d=>{const s=d.settings;$("#main").innerHTML=`
+<div class="page-h"><div class="wrap"><h1>${L("Our story","ታሪካችን")}</h1><p>${esc(L(s.tagline_en,s.tagline_am))}</p></div></div>
+<section class="s"><div class="wrap split"><div class="story"><p>${esc(L(s.about_en,s.about_am))}</p><div class="stats"><div><b>25+</b><span>${L("Years of family recipes","የቤተሰብ የምግብ አሰራር ዓመታት")}</span></div><div><b>${d.items.length}</b><span>${L("Dishes on the menu","በምናሌው ያሉ ምግቦች")}</span></div><div><b>100%</b><span>${L("House-made spice blends","በቤት የተዘጋጁ ቅመሞች")}</span></div></div></div>
+<div class="card" style="background:var(--ink);color:#fff"><h3 style="color:var(--gold)">${L("Opening hours","የሥራ ሰዓት")}</h3><p class="pre" style="margin:.6rem 0 1.2rem">${esc(L(s.hours_en,s.hours_am))}</p><h3 style="color:var(--gold)">${L("Address","አድራሻ")}</h3><p style="margin-top:.5rem">${esc(s.address)}</p></div></div></section>
+<section class="s inj"><div class="wrap"><div class="sh"><h2>${L("What we cook by","የምንመራባቸው እሴቶች")}</h2></div><div class="cards3">
+<div class="card"><div class="ic">🌶️</div><h3>${L("Spices ground in-house","በቤት የሚፈጩ ቅመሞች")}</h3><p>${L("Our berbere and mitmita are blended and ground in small batches every week.","በርበሬና ሚጥሚጣችን በየሳምንቱ በአነስተኛ መጠን ይዘጋጃል።")}</p></div>
+<div class="card"><div class="ic">🫓</div><h3>${L("Injera baked each morning","በየማለዳው የሚጋገር እንጀራ")}</h3><p>${L("Fermented slowly, baked fresh, and never reheated.","በቀስታ ይቦካል፣ ትኩስ ይጋገራል፣ ደግሞ አይሞቅም።")}</p></div>
+<div class="card"><div class="ic">☕</div><h3>${L("A table that welcomes everyone","ሁሉንም የሚቀበል ማዕድ")}</h3><p>${L("Meat lovers and fasting guests share one table, with a full vegan menu.","ሥጋ ወዳዶችና የሚጾሙ እንግዶች በአንድ ማዕድ ይሳተፋሉ።")}</p></div></div></div></section>`};
+
+</script>
+<script src="/js/site.js"></script></body></html>

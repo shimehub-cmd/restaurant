@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"><title>Loading</title></head><body data-title="Contact"><header id="hdr"></header><main id="main"></main><footer id="ftr"></footer><div class="lb" id="lb"></div><script src="/js/common.js"></script>
+<script>
+
+window.PAGE=d=>{const s=d.settings,map=s.map_url||("https://www.google.com/maps?q="+encodeURIComponent(s.address)+"&output=embed");
+$("#main").innerHTML=`<div class="page-h"><div class="wrap"><h1>${L("Visit or contact us","ይጎብኙን ወይም ያግኙን")}</h1><p>${L("Reservations, catering or just a question — we reply quickly.","ቦታ ማስያዝ፣ ዝግጅት ወይም ጥያቄ — በፍጥነት እንመልሳለን።")}</p></div></div>
+<section class="s"><div class="wrap info2"><div><div class="card" style="margin-bottom:1.4rem"><h3>${L("Opening hours","የሥራ ሰዓት")}</h3><p class="pre">${esc(L(s.hours_en,s.hours_am))}</p><h3 style="margin-top:1rem">${L("Address","አድራሻ")}</h3><p>${esc(s.address)}</p><p style="margin-top:.6rem"><a href="tel:${esc(s.phone.replace(/\s/g,""))}"><b>${esc(s.phone)}</b></a> &nbsp; <a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p></div>
+<form class="form" id="f"><label>${L("Your name","ስምዎ")}<input name="name" required maxlength="80"></label><label>${L("Phone (optional)","ስልክ (አማራጭ)")}<input name="phone" maxlength="40"></label><label>${L("Message","መልእክት")}<textarea name="message" required maxlength="2000"></textarea></label><button class="btn green" type="submit">${L("Send message","መልእክት ላክ")}</button><div id="res"></div></form></div>
+<iframe class="mapbox" title="Map" loading="lazy" src="${esc(map)}"></iframe></div></section>`;
+$("#f").onsubmit=async e=>{e.preventDefault();const f=e.target,r=$("#res");try{await api("/api/contact","POST",Object.fromEntries(new FormData(f)));f.reset();r.className="ok";r.textContent=L("Thank you! We will get back to you soon.","አመሰግናለሁ! በቅርቡ እንመልስልዎታለን።")}catch(x){r.className="err";r.textContent=x.message}}};
+
+</script>
+<script src="/js/site.js"></script></body></html>

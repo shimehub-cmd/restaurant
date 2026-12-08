@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ethiopian-restaurant
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: ADMIN_PASSWORD
+        value: admin123          # change this!
+    # For permanent data on a paid plan, uncomment the disk and DATA_DIR:
+    #   disk: { name: data, mountPath: /var/data, sizeGB: 1 }
+    #   and add envVar DATA_DIR=/var/data

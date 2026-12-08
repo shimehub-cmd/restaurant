@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"><title>Loading</title></head><body data-title="Menu"><header id="hdr"></header><main id="main"></main><footer id="ftr"></footer><div class="lb" id="lb"></div><script src="/js/common.js"></script>
+<script>
+
+let cat=0,q="";
+window.PAGE=d=>{const s=d.settings,cur=s.currency;
+$("#main").innerHTML=`<div class="page-h"><div class="wrap"><h1>${L("Our menu","ምናሌያችን")}</h1><p>${L("Every dish is served with fresh injera. Ask your waiter about spice levels.","እያንዳንዱ ምግብ በትኩስ እንጀራ ይቀርባል። ስለ ቅመም መጠን አስተናጋጁን ይጠይቁ።")}</p></div></div>
+<div class="tools"><div class="wrap"><div class="chips"><button class="chip ${!cat?"on":""}" data-c="0">${t("all")}</button>${d.categories.map(c=>`<button class="chip ${cat===c.id?"on":""}" data-c="${c.id}">${esc(c.icon||"")} ${esc(pick(c,"name"))}</button>`).join("")}</div>
+<input class="search" id="q" type="search" placeholder="${t("search")}" value="${esc(q)}"></div></div><section class="s" style="padding-top:1rem"><div class="wrap" id="list"></div></section>`;
+const draw=()=>{const ql=q.trim().toLowerCase();let html="";
+d.categories.filter(c=>!cat||c.id===cat).forEach(c=>{const its=d.items.filter(i=>i.category_id===c.id&&(!ql||(i.name_en+" "+(i.name_am||"")+" "+(i.desc_en||"")).toLowerCase().includes(ql)));
+if(its.length)html+=`<h2 class="cat-t">${esc(c.icon||"")} ${esc(pick(c,"name"))}</h2><div class="grid">${its.map(i=>dishCard(i,cur)).join("")}</div>`});
+$("#list").innerHTML=html||`<p style="padding:3rem 0;color:var(--muted)">${t("no_results")}</p>`};
+draw();$$(".chip").forEach(b=>b.onclick=()=>{cat=+b.dataset.c;$$(".chip").forEach(x=>x.classList.toggle("on",x===b));draw()});
+$("#q").oninput=e=>{q=e.target.value;draw()}};
+
+</script>
+<script src="/js/site.js"></script></body></html>

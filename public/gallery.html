@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site.css"><title>Loading</title></head><body data-title="Gallery"><header id="hdr"></header><main id="main"></main><footer id="ftr"></footer><div class="lb" id="lb"></div><script src="/js/common.js"></script>
+<script>
+
+window.PAGE=d=>{$("#main").innerHTML=`<div class="page-h"><div class="wrap"><h1>${L("Gallery","ፎቶዎች")}</h1><p>${L("A look at the food, the people and the coffee.","ምግቡን፣ ሰዎቹንና ቡናውን ይመልከቱ።")}</p></div></div>
+<section class="s"><div class="wrap masonry">${d.gallery.map((g,i)=>`<figure class="tile" data-i="${i}" style="${g.image?"":artStyle({id:i+1})}">${g.image?`<img src="${esc(g.image)}" alt="${esc(g.caption||"")}" loading="lazy">`:`<span class="emo">${esc(g.emoji||"🍽️")}</span>`}${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:""}</figure>`).join("")}</div></section>`;
+const lb=$("#lb");$$(".tile").forEach(el=>el.onclick=()=>{const g=d.gallery[+el.dataset.i];lb.innerHTML=g.image?`<img src="${esc(g.image)}" alt="">`:`<span class="emo">${esc(g.emoji||"🍽️")}</span>`;lb.classList.add("on")});lb.onclick=()=>lb.classList.remove("on")};
+
+</script>
+<script src="/js/site.js"></script></body></html>

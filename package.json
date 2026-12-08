@@ -1,0 +1,15 @@
+{
+  "name": "ethiopian-restaurant",
+  "version": "1.0.0",
+  "description": "Restaurant website, QR table ordering and admin panel (Node.js + Express + SQLite)",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.4"
+  }
+}
